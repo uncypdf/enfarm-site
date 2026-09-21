@@ -28,7 +28,7 @@ export default function SerumAnalysisPage() {
           <p className="mt-6 max-w-4xl text-lg leading-8 text-gray-700">
             코디팜 급여 후 이유자돈의 혈액 및 혈청 내 면역 관련 지표 물질인
             RBC, WBC, IgG, IgM, IgA 들의 변화 추이 분석 결과
-            (분석기관: 시의과대학)
+            (분석기관: C의과대학)
           </p>
         </div>
 
