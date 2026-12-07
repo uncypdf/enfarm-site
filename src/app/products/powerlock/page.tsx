@@ -32,7 +32,7 @@ export default function PowerlockPage() {
         <h2 className="text-3xl font-black md:text-4xl">한눈에 보는 파워락 급여 프로그램</h2>
         <figure className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-white p-2 md:p-6">
           <Image src="/powerlock-feeding.webp" width={1270} height={416} className="h-auto w-full" alt="포유자돈과 성장한 자돈 사진 위에 파워락 밀크, SP, 파워롱, 파워링크의 급여 구간을 화살표로 표시한 도표" />
-          <figcaption className="mt-3 text-sm text-gray-600">파워락 제품별 급여 구간 · 엔팜 제품 안내서, 2016년 11월</figcaption>
+          <figcaption className="mt-3 text-sm text-gray-600">파워락 제품별 급여 구간</figcaption>
         </figure>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {feeds.map(feed => <article key={feed.name} className="rounded-2xl border border-gray-200 p-6"><p className="font-bold text-[#325ca6]">{feed.stage}</p><h3 className="mt-2 text-2xl font-black">{feed.name}</h3><p className="mt-4 font-bold">{feed.age}</p><p className="mt-2 leading-7 text-gray-600">{feed.description}</p></article>)}
