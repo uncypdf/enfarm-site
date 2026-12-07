@@ -24,8 +24,8 @@ const products = [
     href: "/products/eggmeal",
   },
   {
-    title: "파워락",
-    image: "/powerlock.png",
+    title: "파워락 시리즈",
+    image: "/powerlock-range.webp",
     desc: "포유기부터 육성 전까지의 자돈용 사료 프로그램",
     target: "성장 시기별 급여",
     href: "/products/powerlock",

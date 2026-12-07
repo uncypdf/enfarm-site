@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const products = [
+const additives = [
   {
     name: "아미노에프",
     target: "임신, 포유돈",
@@ -29,12 +29,15 @@ const products = [
     tagline: "칼슘과 단백질 기반 원료",
     href: "/products/eggmeal",
   },
+];
+
+const pigletFeeds = [
   {
-    name: "파워락",
+    name: "파워락 시리즈",
     target: "포유자돈·이유자돈",
-    image: "/powerlock.png",
+    image: "/powerlock-range.webp",
     desc: "포유기부터 육성 전까지, 자돈의 성장 시기에 맞춰 급여하는 4종 사료 프로그램",
-    points: ["포유자돈 입붙이기용 대용유", "일령과 급여 방식에 따른 제품 선택"],
+    points: ["파워락 밀크", "파워락 SP", "파워 롱", "파워 링크"],
     tagline: "자돈용 사료 프로그램",
     href: "/products/powerlock",
   },
@@ -68,15 +71,15 @@ export default function ProductsPage() {
         </section>
 
 
-        <section className="mb-32">
-          <h2 className="mb-12 text-4xl font-black text-gray-900">
-            주요 제품군
-          </h2>
-
-          <div
-            className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4"
-          >
-            {products.map((product) => (
+        <div className="mb-32 grid gap-12 xl:grid-cols-4 xl:gap-8">
+          {[
+            { title: "사료 첨가제 제품군", items: additives, sectionClass: "xl:col-span-3", gridClass: "md:grid-cols-3" },
+            { title: "자돈용 사료 제품군", items: pigletFeeds, sectionClass: "", gridClass: "md:grid-cols-3 xl:grid-cols-1" },
+          ].map(group => (
+            <section key={group.title} className={group.sectionClass}>
+              <h2 className="mb-6 text-2xl font-black text-gray-900">{group.title}</h2>
+              <div className={`grid gap-8 ${group.gridClass}`}>
+                {group.items.map(product => (
               <article
                 key={product.name}
                 className="group flex min-w-0 flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
@@ -121,9 +124,11 @@ export default function ProductsPage() {
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
-        </section>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
 
         <section className="mb-32">
           <h2 className="mb-8 text-4xl font-black text-gray-900">

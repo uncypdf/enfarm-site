@@ -9,6 +9,7 @@ export const metadata = {
 const feeds = [
   {
     name: "파워락 밀크",
+    image: "/powerlock-milk.webp",
     stage: "입붙이기용",
     age: "3일령부터 이유 전까지",
     description: "포유자돈이 젖을 먹는 동안 처음 사료를 접할 때 사용하는 대용유입니다.",
@@ -19,6 +20,7 @@ const feeds = [
   },
   {
     name: "파워락 SP",
+    image: "/powerlock-sp.webp",
     stage: "1호",
     age: "3일령부터 35일령 전후까지",
     description: "포유기부터 이유 직후까지 급여할 수 있는 초기 자돈용 사료입니다.",
@@ -29,6 +31,7 @@ const feeds = [
   },
   {
     name: "파워롱",
+    image: "/powerlock-long.webp",
     stage: "2호",
     age: "7일령 전후부터 55일령까지",
     description: "자돈이 곡물 사료에 적응하는 시기를 고려해 설계한 사료입니다.",
@@ -39,6 +42,7 @@ const feeds = [
   },
   {
     name: "파워링크",
+    image: "/powerlock-link.webp",
     stage: "3호",
     age: "50일령부터 육성 전까지",
     description: "육성 단계로 넘어가기 전 급여하는 농장 맞춤형 자돈 사료입니다.",
@@ -61,7 +65,7 @@ export default function PowerlockPage() {
             <h2 className="mt-7 text-2xl font-bold md:text-4xl">입붙이기부터 육성 전까지</h2>
             <p className="mt-5 max-w-lg text-lg leading-8 text-gray-700">자돈이 처음 사료를 접하는 포유기부터 이유 후 육성 전까지, 일령과 농장의 급여 방식에 따라 네 가지 제품 중 선택할 수 있습니다.</p>
           </div>
-          <div className="rounded-3xl bg-white p-6"><Image src="/powerlock.png" alt="흰 포대에 파란 글씨와 자돈 그림이 인쇄된 파워락 대표 포장" width={1254} height={1254} priority className="mx-auto max-h-96 w-auto object-contain" /></div>
+          <div className="rounded-3xl bg-white p-6"><Image src="/powerlock-range.webp" alt="파워락 밀크, 파워락 SP, 파워롱, 파워링크 4종 포장" width={960} height={960} priority className="mx-auto max-h-96 w-auto object-contain" /></div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-6 py-16">
@@ -73,6 +77,7 @@ export default function PowerlockPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {feeds.map(feed => (
             <article key={feed.name} className="flex flex-col rounded-2xl border border-gray-200 p-6">
+              <Image src={feed.image} alt={feed.name + " 제품 포장"} width={950} height={950} className="mb-5 w-full object-contain" />
               <p className="font-bold text-[#325ca6]">{feed.stage}</p>
               <h3 className="mt-2 text-2xl font-black">{feed.name}</h3>
               <p className="mt-4 font-bold">{feed.age}</p>
