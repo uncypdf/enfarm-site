@@ -40,12 +40,11 @@ export default function PowerlockPage() {
         <p className="mt-5 text-sm leading-6 text-gray-600">급여 구간은 서로 겹칠 수 있으며, 실제 적용 시기는 농장의 사육 여건에 따라 조정할 수 있습니다.</p>
       </section>
       <section className="mx-auto max-w-7xl px-6 pb-16">
-        <h2 className="text-3xl font-black">분만과 이유 전후의 변화</h2>
-        <p className="mt-3 leading-7 text-gray-600">엔팜의 아미노에프·코디팜 급여 자료에서 발췌한 개념도입니다. 분만 전후 모돈의 영양 요구와 자돈의 성장 시기별 항체 변화를 보여줍니다.</p>
+        <h2 className="text-3xl font-black">면역과 증체를 위한 아미노에프/코디팜 사료 첨가제 프로그램</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {[
-            { src: "/powerlock-sow.webp", title: "모돈의 영양소 요구량과 사료 섭취량", alt: "분만 전후 영양소 요구량과 사료 급여량의 변화를 두 곡선으로 나타낸 아미노에프 개념도", width: 618 },
-            { src: "/powerlock-piglet.webp", title: "자돈의 주령과 항체 변화", alt: "모체이행항체가 감소하고 자돈의 항체가 형성되는 시기를 보여주는 코디팜 개념도", width: 840 },
+            { src: "/powerlock-sow.webp", title: "1차 ABP 극복으로 PED 예방 및 PSY 증가", alt: "분만 전후 영양소 요구량과 사료 급여량의 변화를 두 곡선으로 나타낸 아미노에프 개념도", width: 618 },
+            { src: "/powerlock-piglet.webp", title: "2차 ABP 극복으로 PRRS 예방 및 MSY 개선", alt: "모체이행항체가 감소하고 자돈의 항체가 형성되는 시기를 보여주는 코디팜 개념도", width: 840 },
           ].map(chart => <figure key={chart.src} className="rounded-2xl border border-gray-200 p-4 md:p-6">
             <figcaption className="mb-4 text-lg font-bold">{chart.title}</figcaption>
             <Image src={chart.src} width={chart.width} height={358} alt={chart.alt} className="h-auto w-full" />
