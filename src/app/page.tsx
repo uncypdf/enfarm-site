@@ -23,6 +23,13 @@ const products = [
     target: "증체 및 골격 형성 지원",
     href: "/products/eggmeal",
   },
+  {
+    title: "파워락",
+    image: "/powerlock.png",
+    desc: "포유기부터 육성 전까지의 자돈용 사료 프로그램",
+    target: "성장 시기별 급여",
+    href: "/products/powerlock",
+  },
 ];
 
 const solutions = [
@@ -256,7 +263,7 @@ export default function Home() {
             <h2 className="mt-4 text-4xl font-black">제품소개</h2>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 xl:grid-cols-4">
             {products.map((product) => (
               <article
                 key={product.title}

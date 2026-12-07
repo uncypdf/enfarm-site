@@ -29,6 +29,15 @@ const products = [
     tagline: "칼슘과 단백질 기반 원료",
     href: "/products/eggmeal",
   },
+  {
+    name: "파워락",
+    target: "포유자돈·이유자돈",
+    image: "/powerlock.png",
+    desc: "포유기부터 육성 전까지, 자돈의 성장 시기에 맞춰 급여하는 4종 사료 프로그램",
+    points: ["포유자돈 입붙이기용 대용유", "일령과 급여 방식에 따른 제품 선택"],
+    tagline: "자돈용 사료 프로그램",
+    href: "/products/powerlock",
+  },
 ];
 
 export default function ProductsPage() {
@@ -61,12 +70,11 @@ export default function ProductsPage() {
 
         <section className="mb-32">
           <h2 className="mb-12 text-4xl font-black text-gray-900">
-            주요 제품군(사료 첨가제)
+            주요 제품군
           </h2>
 
           <div
-            className="grid gap-8"
-            style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+            className="grid gap-8 sm:grid-cols-2 xl:grid-cols-4"
           >
             {products.map((product) => (
               <article
