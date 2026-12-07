@@ -7,10 +7,46 @@ export const metadata = {
 };
 
 const feeds = [
-  { name: "파워락 밀크", stage: "입붙이기용", age: "3일령부터 이유 전까지", description: "포유자돈이 젖을 먹는 동안 처음 사료를 접할 때 사용하는 대용유입니다.", pack: "10kg", price: "5,500원" },
-  { name: "파워락 SP", stage: "1호", age: "3일령부터 35일령 전후까지", description: "포유기부터 이유 직후까지 급여할 수 있는 초기 자돈용 사료입니다.", pack: "20kg 또는 벌크", price: "2,400원" },
-  { name: "파워롱", stage: "2호", age: "7일령 전후부터 55일령까지", description: "자돈이 곡물 사료에 적응하는 시기를 고려해 설계한 사료입니다.", pack: "20kg 또는 벌크", price: "870원" },
-  { name: "파워링크", stage: "3호", age: "50일령부터 육성 전까지", description: "육성 단계로 넘어가기 전 급여하는 농장 맞춤형 자돈 사료입니다.", pack: "벌크 또는 톤백", price: "780원" },
+  {
+    name: "파워락 밀크",
+    stage: "입붙이기용",
+    age: "3일령부터 이유 전까지",
+    description: "포유자돈이 젖을 먹는 동안 처음 사료를 접할 때 사용하는 대용유입니다.",
+    pack: "10kg",
+    price: "5,500원",
+    mechanism: "이유 전후 감염 예방을 목표로 장관 면역과 PED·PRRS 항체 형성을 지원하도록 설계했습니다.",
+    nutrients: {"조단백": "21% 이상", "조지방": "6% 이상", "조섬유": "5% 이하", "대사에너지(ME)": "3,900 kcal", "라이신": "1.5"},
+  },
+  {
+    name: "파워락 SP",
+    stage: "1호",
+    age: "3일령부터 35일령 전후까지",
+    description: "포유기부터 이유 직후까지 급여할 수 있는 초기 자돈용 사료입니다.",
+    pack: "20kg 또는 벌크",
+    price: "2,400원",
+    mechanism: "PED·PRRS 예방과 회복 지원을 목표로 증체와 면역을 함께 고려했습니다.",
+    nutrients: {"조단백": "20% 이하", "조지방": "6% 이상", "조섬유": "10% 이하", "대사에너지(ME)": "3,800 kcal", "라이신": "1.6"},
+  },
+  {
+    name: "파워롱",
+    stage: "2호",
+    age: "7일령 전후부터 55일령까지",
+    description: "자돈이 곡물 사료에 적응하는 시기를 고려해 설계한 사료입니다.",
+    pack: "20kg 또는 벌크",
+    price: "870원",
+    mechanism: "위장과 장관의 발달, 소화기 질병 예방 및 조기 곡물 사료 적응을 목표로 소화효소 분비를 지원하는 기능성 원료를 사용합니다.",
+    nutrients: {"조단백": "18% 이하", "조지방": "6% 이상", "조섬유": "10% 이하", "대사에너지(ME)": "3,700 kcal", "라이신": "1.2"},
+  },
+  {
+    name: "파워링크",
+    stage: "3호",
+    age: "50일령부터 육성 전까지",
+    description: "육성 단계로 넘어가기 전 급여하는 농장 맞춤형 자돈 사료입니다.",
+    pack: "벌크 또는 톤백",
+    price: "780원",
+    mechanism: "위장과 장관의 기능 강화 및 소화기 질병 예방을 목표로 설계했습니다.",
+    nutrients: {"조단백": "18% 이하", "조지방": "6% 이상", "조섬유": "10% 이하", "대사에너지(ME)": "3,600 kcal", "라이신": "1.1"},
+  },
 ];
 
 export default function PowerlockPage() {
@@ -35,8 +71,32 @@ export default function PowerlockPage() {
           <figcaption className="mt-3 text-sm text-gray-600">파워락 제품별 급여 구간</figcaption>
         </figure>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {feeds.map(feed => <article key={feed.name} className="rounded-2xl border border-gray-200 p-6"><p className="font-bold text-[#325ca6]">{feed.stage}</p><h3 className="mt-2 text-2xl font-black">{feed.name}</h3><p className="mt-4 font-bold">{feed.age}</p><p className="mt-2 leading-7 text-gray-600">{feed.description}</p></article>)}
+          {feeds.map(feed => (
+            <article key={feed.name} className="flex flex-col rounded-2xl border border-gray-200 p-6">
+              <p className="font-bold text-[#325ca6]">{feed.stage}</p>
+              <h3 className="mt-2 text-2xl font-black">{feed.name}</h3>
+              <p className="mt-4 font-bold">{feed.age}</p>
+              <p className="mt-2 leading-7 text-gray-600">{feed.description}</p>
+              <h4 className="mt-5 border-t border-gray-200 pt-4 font-bold">적용기전</h4>
+              <p className="mb-5 mt-1 leading-7 text-gray-700">{feed.mechanism}</p>
+              <dl className="mt-auto divide-y divide-gray-200 rounded-xl bg-[#f4f7f5] px-3">
+                {Object.entries(feed.nutrients).map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-2 py-2 text-sm">
+                    <dt>{label}</dt><dd className="font-semibold tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
         </div>
+        <aside className="mt-5 rounded-2xl bg-[#f4f7f5] p-5">
+          <h3 className="font-bold">비고</h3>
+          <dl className="mt-2 space-y-2 text-sm leading-6 text-gray-700">
+            <div><dt className="font-semibold">파워락 밀크 · 파워락 SP · 파워롱</dt>
+              <dd>증체와 면역을 위한 항체 원료로 저분자 단백질(HLMP)을 공급합니다. 제품 안내서는 PED 예방 목적으로 프로그램을 적용할 때 모돈용 첨가제 아미노에프 급여를 권장합니다.</dd></div>
+            <div><dt className="font-semibold">파워링크</dt><dd>농장별 주문 및 맞춤형 발효사료입니다.</dd></div>
+          </dl>
+        </aside>
         <p className="mt-5 text-sm leading-6 text-gray-600">급여 구간은 서로 겹칠 수 있으며, 실제 적용 시기는 농장의 사육 여건에 따라 조정할 수 있습니다.</p>
       </section>
       <section className="mx-auto max-w-7xl px-6 pb-16">
