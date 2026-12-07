@@ -78,6 +78,7 @@ export default function PowerlockPage() {
                 { text: "1차 ABP 대응 면역과 증체", product: "파워락 밀크", x: "29.7%", y: "32.1%" },
                 { text: "2차 ABP 대응 장관면역 + 증체", product: "파워락 SP", x: "35.3%", y: "51.4%" },
                 { text: "장관면역과 소화기관(효소분비) 발달", product: "파워롱", x: "44.4%", y: "71.4%" },
+                { text: "장내 유익균 + 골격 + 증체", product: "파워링크", x: "75.4%", y: "90.3%" },
               ].map(label => (
                 <span key={label.product} style={{ left: label.x, top: label.y }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-white/90 px-[0.45cqw] text-[1.52cqw] leading-tight font-bold text-[#133954]">
