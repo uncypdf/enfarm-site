@@ -106,12 +106,12 @@ export default function PowerlockPage() {
       </section>
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <h2 className="text-3xl font-black">면역과 증체를 위한 아미노에프/코디팜 사료 첨가제 프로그램</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <div className="mt-6 grid gap-5 md:flex">
           {[
-            { src: "/powerlock-sow.webp", alt: "분만 전후 영양소 요구량과 사료 급여량의 변화를 두 곡선으로 나타낸 아미노에프 개념도", width: 618 },
-            { src: "/powerlock-piglet.webp", alt: "모체이행항체가 감소하고 자돈의 항체가 형성되는 시기를 보여주는 코디팜 개념도", width: 840 },
-          ].map(chart => <figure key={chart.src} className="rounded-2xl border border-gray-200 p-4 md:p-6">
-            <Image src={chart.src} width={chart.width} height={358} alt={chart.alt} className="h-auto w-full" />
+            { src: "/powerlock-sow.webp", alt: "분만 전후 영양소 요구량과 사료 급여량의 변화를 두 곡선으로 나타낸 아미노에프 개념도", width: 878, clip: "inset(1% 0 0)" },
+            { src: "/powerlock-piglet.webp", alt: "모체이행항체가 감소하고 자돈의 항체가 형성되는 시기를 보여주는 코디팜 개념도", width: 1194, clip: undefined },
+          ].map(chart => <figure key={chart.src} style={{ flexGrow: chart.width }} className="min-w-0 basis-0 rounded-2xl border border-gray-200 p-4 md:p-6">
+            <Image src={chart.src} width={chart.width} height={509} style={{ clipPath: chart.clip }} alt={chart.alt} className="h-auto w-full" />
           </figure>)}
         </div>
       </section>
